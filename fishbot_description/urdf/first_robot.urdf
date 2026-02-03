@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<robot name="first_robot">
+    <!-- Body of the robot -->
+    <link name="base_link">
+        <!-- Description of the robotic part -->
+        <visual>
+            <!-- translation and rotation -->
+            <origin xyz="0 0 0" rpy="0 0 0 " />
+            <!-- Shape of the robot -->
+            <geometry>
+                <!-- cylinder, radius is 0.10m, height is 0.12m -->
+                <cylinder length="0.12" radius="0.10" />
+            </geometry>
+            <!-- color is white -->
+            <material name="white">
+                <color rgba="1.0 1.0 1.0 0.5" />
+            </material>
+        </visual>
+    </link>
+
+    <!-- IMU part of the robot -->
+    <link name="imu_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.02 0.02" />
+            </geometry>
+        </visual>
+        <material name="black">
+            <color rgba="0 0 0 0.5" />
+        </material>
+    </link>
+
+    <!-- Joints of the robot-->
+    <joint name="imu_joint" type="fixed">
+        <!-- Father -->
+        <parent link="base_link" />
+        <!-- Child -->
+        <child link="imu_link" />
+        <!-- Child to Father translation and rotation -->
+        <origin xyz="0 0 0.03" rpy="0 0 0" /> 
+    </joint>
+
+</robot>
